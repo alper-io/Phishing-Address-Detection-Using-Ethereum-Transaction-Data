@@ -1,24 +1,45 @@
 {
-  "clean_standard_lgbm": {
-    "PR_AUC": 0.9777,
-    "F1": 0.919,
-    "Precision": 0.9554,
-    "Recall": 0.8853
+  "source_table": "results/tables/adversarial_robustness_results.csv",
+  "L0_clean_0tx_0d": {
+    "standard_lgbm": {
+      "PR_AUC": 0.9777,
+      "F1": 0.919,
+      "Precision": 0.9554,
+      "Recall": 0.8853
+    },
+    "hardened_lgbm": {
+      "PR_AUC": 0.9772,
+      "F1": 0.9153,
+      "Precision": 0.9396,
+      "Recall": 0.8922
+    }
   },
-  "clean_hardened_lgbm": {
-    "PR_AUC": 0.9772,
-    "F1": 0.9153,
-    "Precision": 0.9396,
-    "Recall": 0.8922
+  "L4_strong_evasion_20tx_180d": {
+    "standard_lgbm": {
+      "PR_AUC": 0.6453,
+      "F1": 0.184,
+      "Precision": 0.7188,
+      "Recall": 0.1055
+    },
+    "hardened_lgbm": {
+      "PR_AUC": 0.9175,
+      "F1": 0.8042,
+      "Precision": 0.9254,
+      "Recall": 0.711
+    }
   },
-  "heavy_evasion_standard_lgbm": {
-    "PR_AUC": 0.4627,
-    "F1": 0.0304,
-    "Recall": 0.0161
-  },
-  "heavy_evasion_hardened_lgbm": {
-    "PR_AUC": 0.7692,
-    "F1": 0.4836,
-    "Recall": 0.3372
+  "L5_heavy_evasion_40tx_365d": {
+    "standard_lgbm": {
+      "PR_AUC": 0.4627,
+      "F1": 0.0304,
+      "Precision": 0.28,
+      "Recall": 0.0161
+    },
+    "hardened_lgbm": {
+      "PR_AUC": 0.7692,
+      "F1": 0.4836,
+      "Precision": 0.8547,
+      "Recall": 0.3372
+    }
   }
 }

@@ -1,6 +1,6 @@
 # Phishing Address Detection Using Ethereum Transaction Data
 **Dağıtık Sistemler & Blockchain Ders Projesi — Kapsamlı Araştırma Raporu ve Sunum Kaynağı**
-*(Faz 1: Tabular A+ | Faz 2: XBlock MulDiGraph & PyG GNN | Faz 3: 4. Nesil TxTransformer, BFT Federe Öğrenme, İlk-$k$ Erken Tespit & 12s Blok SLA)*
+*(Faz 1: Tabular A+ | Faz 2: XBlock MulDiGraph & PyG GNN | Faz 3: 4. Nesil TxTransformer, BFT Federe Öğrenme, İlk-$k$ Erken Tespit & 12s Blok SLA | Faz 4: Multi-Process TCP `FedAsync`, `Multi-Krum`/`Bulyan` vs `ALIE`/`Min-Max` & Davranışsal Duyarlılık)*
 
 ---
 
@@ -8,11 +8,11 @@
 Bu çalışma, Ethereum oltalama (phishing) tespit literatüründeki **tüm 4 nesil modeli** (1. Nesil Tabular/NetworkX → 2. Nesil Ağırlıklı Yürüyüş → 3. Nesil PyTorch Geometric GNN → 4. Nesil Ön-Eğitimli İşlem Sekansı Transformer'ı → Üçlü Hibrit) iki gerçek veri seti üzerinde karşılaştırmanın ötesine geçerek, **Dağıtık Sistemler ve Blokzincir** dersinin özüne doğrudan dokunan **4 özgün sistem katkısı** sunmaktadır:
 
 1. **Veri Sızıntısı Ablasyonu (Bilimsel Güvenilirlik):** Kaggle veri setindeki `ERC-20 NaN` scraper kodlama artefaktının modelleri yapay olarak nasıl şişirdiği (`SHAP %53,7`) ve `NaN → 0` harmonizasyonuyla gerçek ETH davranışlarının payının `%82,3`'e çıktığı kanıtlandı.
-2. **Adversarial Kamuflaj Saldırısı & Savunması:** Saldırganların sahte işlemlerle hesap ömrünü uzatarak standart modelleri `%10` Recall bandına çökerttiği; dağılım-ayrıştırılmış **Adversarial Hardening** ile Recall'un `+60,5 puan` kurtarıldığı gösterildi.
+2. **Adversarial Kamuflaj Saldırısı & Savunması:** Saldırganların sahte işlemlerle hesap ömrünü uzatarak standart modelleri L4'te `%10,6` ve L5'te `%1,6` Recall bandına çökerttiği; dağılım-ayrıştırılmış **Adversarial Hardening** ile L4'te `%71,1` (`+60,5` puan), L5'te `%33,7` (`21×`) Recall kurtarıldığı gösterildi.
 3. **Bizans Hata Toleranslı Federe Öğrenme (Dağıtık Sistemler Katkısı #1):** 5 farklı Non-IID blokzincir düğümü (*Borsa-A, Borsa-B, Cüzdan-Guard, RPC, L2-Köprü*) arasında ham veri paylaşmadan `FedAvg` ve **Bizans (Byzantine) Zehirleme Saldırıları (`f=1/5` ve `f=2/5`)** altında **`BFT Trimmed Mean`** ile **`BFT Coordinate-wise Median`** kırılma sınırları (`f < K/3` vs `f < K/2`) deneysel olarak doğrulandı.
 4. **Gerçek Zamanlı Akış: İlk-$k$ Erken Tespit (% Kurtarılan ETH) & 12s Ethereum Blok SLA (Blokzincir Sistem Katkısı #2):** İşlemler akarken sıkı `%2` yanlış alarm sınırında ilk 3 işlemde **çalınacak ETH'nin %79,5'inin (`9.642 / 12.131 ETH`) kurtarılabileceği** ve tüm modellerin RTX 4060 GPU üzerinde **100 ms Cüzdan-Koruma SLA** ile **12.000 ms Ethereum Blok Süresi** altında çalıştığı kanıtlandı.
 
-Toplam Çıktı: **30 adet 300 DPI grafik** (`results/figures/01`–`30`), **22 adet CSV/JSON sonuç tablosu** (`results/tables/`), **12 modüler Python betiği** (`src/01`–`src/12`).
+Toplam Çıktı: **33 adet 300 DPI grafik** (`results/figures/01`–`33`), **29 adet CSV/JSON sonuç tablosu** (`results/tables/`), **15 modüler Python betiği** (`src/01`–`src/15`).
 
 ---
 
@@ -21,7 +21,7 @@ Toplam Çıktı: **30 adet 300 DPI grafik** (`results/figures/01`–`30`), **22 
 - **Dengesizlik Stratejileri (`05`–`09`):** `LightGBM`, `XGBoost`, `CatBoost` tamamında `scale_pos_weight`, `SMOTE`'u hem Test PR-AUC/F1/Recall'da geçti hem %25–35 daha hızlı çalıştı. En iyi 38-özellik F1: **`LightGBM | scale_pos_weight` (`0.9296`, PR-AUC `0.9797`)**; en yüksek GBDT Recall: **`CatBoost | scale_pos_weight` (`%92,20`)**.
 - **9 Paradigmalık Merdiven & Kalibrasyon (`15`–`17`):** `Logistic Regression (F1=0.7713)` → `Balanced Bagging (0.8816)` → **`PyTorch Focal Loss MLP (En Yüksek Recall = %93,12)`** → `Random Forest (0.9082)` → `GBDT'ler (0.914–0.919)` → `Optuna LightGBM (PR-AUC=0.9777)` → `GBDT Soft Ensemble (F1=0.9192)`. **Isotonic Calibration** kalibrasyon hatasını **%60 azalttı** (`ECE: 0.0239 → 0.0096`).
 - **SHAP (`10`–`13`):** Tüm modeller `Unique Received From Addresses`, `avg val received`, `Time Diff between first and last (Mins)` (Phishing medyan `5,2 gün` vs Normal `81 gün`) ve `Avg min between received tnx` (`82,1 dk` vs `1.403,4 dk`) üzerinde uzlaştı.
-- **Adversarial Kamuflaj (`18`):** L4 (`+20 tx, +180g`) saldırısında standart LightGBM Recall'u `%10,6`'ya düşerken, kestirmesiz **Adversarial Hardening** ile **`%71,1` (+60,5 puan)** korundu (temiz PR-AUC `0.9772` korunarak).
+- **Adversarial Kamuflaj (`18`, kaynak: `adversarial_robustness_results.csv` & `adversarial_summary.json`):** Temiz test başarımı korunarak (`L0 Clean PR-AUC: 0.9777 → 0.9772`, `Precision: 0.9554 → 0.9396`), **L4 Strong (`+20 tx, +180g`)** saldırısında standart LightGBM Recall `%10,6` (`F1: 0.1840`) düzeyine düşerken **Adversarial Hardening** ile **`%71,1` (`+60,5` puan, `F1: 0.8042`)** korundu; en uç **L5 Heavy (`+40 tx, +365g`)** saldırısında ise Recall **`%1,6 → %33,7` (`21×` artış, `F1: 0.0304 → 0.4836`)** düzeyine çıkarıldı.
 
 ---
 

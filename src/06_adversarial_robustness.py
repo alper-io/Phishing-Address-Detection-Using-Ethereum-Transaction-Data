@@ -305,17 +305,36 @@ piv_rec = adv_df.pivot(index="Model", columns="Scenario", values="Recall")
 print("\n=== PHISHING RECALL UNDER ADVERSARIAL CAMOUFLAGE ===")
 print(piv_rec.round(4).to_string())
 
-# Print clean precision comparison (Standard vs Hardened)
+# Print clean, L4 strong, and L5 heavy comparison (Standard vs Hardened)
 clean_std = adv_df[(adv_df["k_fake_tx"] == 0) & (adv_df["Model"] == "LightGBM (Optuna)")].iloc[0]
 clean_hrd = adv_df[(adv_df["k_fake_tx"] == 0) & (adv_df["Model"] == "LightGBM (Adv. Hardened)")].iloc[0]
+strong_std = adv_df[(adv_df["k_fake_tx"] == 20) & (adv_df["Model"] == "LightGBM (Optuna)")].iloc[0]
+strong_hrd = adv_df[(adv_df["k_fake_tx"] == 20) & (adv_df["Model"] == "LightGBM (Adv. Hardened)")].iloc[0]
 heavy_std = adv_df[(adv_df["k_fake_tx"] == 40) & (adv_df["Model"] == "LightGBM (Optuna)")].iloc[0]
 heavy_hrd = adv_df[(adv_df["k_fake_tx"] == 40) & (adv_df["Model"] == "LightGBM (Adv. Hardened)")].iloc[0]
 
+def _pack(row):
+    return {
+        "PR_AUC": round(float(row["PR_AUC"]), 4),
+        "F1": round(float(row["F1"]), 4),
+        "Precision": round(float(row["Precision"]), 4),
+        "Recall": round(float(row["Recall"]), 4),
+    }
+
 adv_summary = {
-    "clean_standard_lgbm": {"PR_AUC": round(clean_std["PR_AUC"], 4), "F1": round(clean_std["F1"], 4), "Precision": round(clean_std["Precision"], 4), "Recall": round(clean_std["Recall"], 4)},
-    "clean_hardened_lgbm": {"PR_AUC": round(clean_hrd["PR_AUC"], 4), "F1": round(clean_hrd["F1"], 4), "Precision": round(clean_hrd["Precision"], 4), "Recall": round(clean_hrd["Recall"], 4)},
-    "heavy_evasion_standard_lgbm": {"PR_AUC": round(heavy_std["PR_AUC"], 4), "F1": round(heavy_std["F1"], 4), "Recall": round(heavy_std["Recall"], 4)},
-    "heavy_evasion_hardened_lgbm": {"PR_AUC": round(heavy_hrd["PR_AUC"], 4), "F1": round(heavy_hrd["F1"], 4), "Recall": round(heavy_hrd["Recall"], 4)},
+    "source_table": "results/tables/adversarial_robustness_results.csv",
+    "L0_clean_0tx_0d": {
+        "standard_lgbm": _pack(clean_std),
+        "hardened_lgbm": _pack(clean_hrd),
+    },
+    "L4_strong_evasion_20tx_180d": {
+        "standard_lgbm": _pack(strong_std),
+        "hardened_lgbm": _pack(strong_hrd),
+    },
+    "L5_heavy_evasion_40tx_365d": {
+        "standard_lgbm": _pack(heavy_std),
+        "hardened_lgbm": _pack(heavy_hrd),
+    },
 }
 with open(os.path.join(TAB_DIR, "adversarial_summary.json"), "w", encoding="utf-8") as f:
     json.dump(adv_summary, f, indent=2)
