@@ -20,7 +20,7 @@ This project spans two real Ethereum benchmark datasets — **Kaggle Ethereum Fr
 
 ---
 
-## Featured Visuals (30 Figures @ 300 DPI in [`results/figures/`](results/figures/))
+## Featured Visuals (30 Figures in [`results/figures/`](results/figures/))
 
 ### 4-Generation Evolution (`XBlock MulDiGraph`, Random & Chronological Temporal Splits)
 ![4-Generation Benchmark](results/figures/25_gen4_transformer_and_trimodal_benchmark.png)
