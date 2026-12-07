@@ -1,0 +1,35 @@
+{
+  "optuna_best_cv_pr_auc": 0.98002,
+  "optuna_best_params": {
+    "n_estimators": 326,
+    "learning_rate": 0.057097330339996435,
+    "num_leaves": 70,
+    "max_depth": 12,
+    "min_child_samples": 47,
+    "subsample": 0.9127178044504012,
+    "colsample_bytree": 0.8136997405673645,
+    "reg_alpha": 0.000868540088442435,
+    "reg_lambda": 0.0010828493143647863,
+    "scale_pos_weight": 1.4644955845648253
+  },
+  "calibration": {
+    "Raw_Optuna_LGBM": {
+      "Brier": 0.02862,
+      "ECE": 0.0239,
+      "PR_AUC": 0.9777,
+      "F1_at_0.5": 0.91905
+    },
+    "Platt_Sigmoid_Calibrated": {
+      "Brier": 0.02939,
+      "ECE": 0.01052,
+      "PR_AUC": 0.97737,
+      "F1_at_0.5": 0.91647
+    },
+    "Isotonic_Calibrated": {
+      "Brier": 0.02612,
+      "ECE": 0.00958,
+      "PR_AUC": 0.97737,
+      "F1_at_0.5": 0.91924
+    }
+  }
+}

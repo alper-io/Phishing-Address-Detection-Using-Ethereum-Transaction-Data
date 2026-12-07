@@ -1,0 +1,51 @@
+Feature,MeanAbsSHAP,Is_Engineered
+avg val received,1.378232567979018,False
+FE_victim_diversity_ratio,1.367335488220664,True
+Time Diff between first and last (Mins),1.1812261355769575,False
+ERC20 min val rec,0.7705887592654472,False
+Avg min between received tnx,0.6904001843341907,False
+FE_rec_to_sent_tx_ratio,0.5473283834199718,True
+min value received,0.4811156731957388,False
+total transactions (including tnx to create contract,0.46558440991226296,False
+FE_rec_val_spike_ratio,0.39106730793710626,True
+FE_sent_val_spike_ratio,0.3141993033631338,True
+total ether received,0.3008276438792428,False
+ERC20 max val rec,0.28881091710667345,False
+FE_erc20_tx_share,0.28835118969374096,True
+total Ether sent,0.28037777503494166,False
+FE_interval_sent_to_rec_ratio,0.24897055669313836,True
+FE_drain_balance_ratio,0.24672581080408545,True
+FE_tx_per_active_day,0.23180772604781438,True
+total ether balance,0.23168354866796337,False
+FE_sink_concentration_ratio,0.19372196443191986,True
+min val sent,0.19306396027564415,False
+max val sent,0.18786785370652026,False
+FE_outflow_to_inflow_ratio,0.18565862931474222,True
+FE_net_eth_flow,0.17677632984512753,True
+Unique Received From Addresses,0.17041694771116234,False
+ERC20 uniq rec contract addr,0.16118027937944668,False
+Avg min between sent tnx,0.15764399372891358,False
+Sent tnx,0.15398224824694418,False
+Total ERC20 tnxs,0.14002964835561704,False
+max value received,0.13946809986415978,False
+Number of Created Contracts,0.1370529182654488,False
+avg val sent,0.11339933100361319,False
+FE_fan_in_out_asymmetry,0.11325371114666603,True
+ERC20 total Ether received,0.06030739713333114,False
+ERC20 uniq rec token name,0.05402824244792632,False
+ERC20 min val sent,0.04774741056372414,False
+ERC20 total ether sent,0.04619327933781375,False
+Unique Sent To Addresses,0.04472821045236214,False
+ERC20 avg val rec,0.04349227195830964,False
+Received Tnx,0.04284927868647653,False
+ERC20 uniq sent addr,0.03485034047967511,False
+ERC20 uniq sent token name,0.02689022209545882,False
+ERC20 uniq rec addr,0.0264286527664706,False
+ERC20 max val sent,0.025945667549891284,False
+ERC20 avg val sent,0.0068975019508583655,False
+ERC20 total Ether sent contract,0.0004589797672319657,False
+ERC20 uniq sent addr.1,0.00014282578555116816,False
+avg value sent to contract,0.0,False
+max val sent to contract,0.0,False
+min value sent to contract,0.0,False
+total ether sent contracts,0.0,False

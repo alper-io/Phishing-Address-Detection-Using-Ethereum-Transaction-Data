@@ -1,0 +1,24 @@
+{
+  "clean_standard_lgbm": {
+    "PR_AUC": 0.9777,
+    "F1": 0.919,
+    "Precision": 0.9554,
+    "Recall": 0.8853
+  },
+  "clean_hardened_lgbm": {
+    "PR_AUC": 0.9772,
+    "F1": 0.9153,
+    "Precision": 0.9396,
+    "Recall": 0.8922
+  },
+  "heavy_evasion_standard_lgbm": {
+    "PR_AUC": 0.4627,
+    "F1": 0.0304,
+    "Recall": 0.0161
+  },
+  "heavy_evasion_hardened_lgbm": {
+    "PR_AUC": 0.7692,
+    "F1": 0.4836,
+    "Recall": 0.3372
+  }
+}

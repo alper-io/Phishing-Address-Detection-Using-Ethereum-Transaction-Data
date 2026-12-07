@@ -1,0 +1,47 @@
+{
+  "raw_rows": 9841,
+  "raw_cols": 51,
+  "unique_addresses": 9816,
+  "duplicate_address_rows": 50,
+  "duplicate_unique_addresses": 25,
+  "conflicting_flag_addresses": 0,
+  "dropped_id_leakage_cols": [
+    "Unnamed: 0",
+    "Index",
+    "Address"
+  ],
+  "dropped_zero_variance_cols": [
+    "ERC20 avg time between sent tnx",
+    "ERC20 avg time between rec tnx",
+    "ERC20 avg time between rec 2 tnx",
+    "ERC20 avg time between contract tnx",
+    "ERC20 min val sent contract",
+    "ERC20 max val sent contract",
+    "ERC20 avg val sent contract"
+  ],
+  "dropped_high_cardinality_text_cols": [
+    "ERC20 most sent token type",
+    "ERC20_most_rec_token_type"
+  ],
+  "imputed_zero_erc20_cols_count": 16,
+  "clean_rows": 9816,
+  "clean_features": 38,
+  "normal_count": 7637,
+  "phishing_count": 2179,
+  "phishing_ratio_pct": 22.2,
+  "imbalance_ratio_neg_to_pos": 3.5048,
+  "erc20_missingness_crosstab": {
+    "Missing (NaN)": {
+      "0": 0,
+      "1": 829
+    },
+    "Positive (> 0)": {
+      "0": 3263,
+      "1": 1350
+    },
+    "Zero (== 0)": {
+      "0": 4399,
+      "1": 0
+    }
+  }
+}

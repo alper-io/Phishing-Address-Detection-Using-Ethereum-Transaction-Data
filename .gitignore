@@ -1,0 +1,18 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+test.ipynb
+
+# Training logs & large binary caches
+catboost_info/
+*.pkl
+*.joblib
+results/data/*.pt
+results/models/*.pt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

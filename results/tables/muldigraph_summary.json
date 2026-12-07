@@ -1,0 +1,14 @@
+{
+  "full_muldigraph_nodes": 2973489,
+  "full_muldigraph_edges": 13551303,
+  "subgraph_nodes": 25892,
+  "subgraph_directed_edges": 224304,
+  "labeled_target_nodes": 6990,
+  "phishing_targets": 1165,
+  "normal_targets": 5825,
+  "phishing_ratio_pct": 16.67,
+  "num_node_features": 22,
+  "temporal_train_phish_pct": 12.86,
+  "temporal_test_phish_pct": 25.68,
+  "saved_pt_mb": 26.31
+}

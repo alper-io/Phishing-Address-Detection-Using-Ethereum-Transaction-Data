@@ -1,0 +1,10 @@
+{
+  "num_accounts": 6990,
+  "max_seq_len": 64,
+  "mean_seq_len_normal": 12.76,
+  "mean_seq_len_phishing": 22.03,
+  "median_seq_len_normal": 7.0,
+  "median_seq_len_phishing": 13.0,
+  "total_phishing_inflow_eth": 91523.84,
+  "saved_pt_mb": 18.81
+}

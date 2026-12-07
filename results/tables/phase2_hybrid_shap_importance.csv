@@ -1,0 +1,39 @@
+Feature,MeanAbsSHAP,Source
+GNN_Emb_01,6.220632489523618,Deep GNN Embedding
+GNN_Emb_02,1.253351522628786,Deep GNN Embedding
+GNN_Emb_05,0.5811964657664301,Deep GNN Embedding
+GNN_Emb_15,0.27322931942859613,Deep GNN Embedding
+multi_edge_repeat_ratio,0.25095318522827226,Transactional / Temporal
+GNN_Emb_11,0.24482971218247715,Deep GNN Embedding
+GNN_Emb_03,0.23398574157528584,Deep GNN Embedding
+GNN_Emb_12,0.21976349876364776,Deep GNN Embedding
+tx_per_day,0.17031305785695974,Transactional / Temporal
+GNN_Emb_06,0.14331129474762871,Deep GNN Embedding
+GNN_Emb_08,0.13125447427300918,Deep GNN Embedding
+net_eth_flow,0.12977114675823898,Transactional / Temporal
+nx_nbr_mean_log_degree,0.12854603001784395,NetworkX Topology
+lifespan_hours,0.12584398940934274,Transactional / Temporal
+nx_pagerank,0.12404952221833378,NetworkX Topology
+GNN_Emb_10,0.11878851937797226,Deep GNN Embedding
+mean_in_eth,0.10901009748198724,Transactional / Temporal
+GNN_Emb_16,0.10589520574429305,Deep GNN Embedding
+mean_inter_tx_gap_hours,0.07903424374148195,Transactional / Temporal
+mean_out_eth,0.07703893025063391,Transactional / Temporal
+GNN_Emb_04,0.07626166542715022,Deep GNN Embedding
+nx_clustering,0.07418086577215056,NetworkX Topology
+in_to_out_tx_ratio,0.07399196700948565,Transactional / Temporal
+total_in_eth,0.05814299333483562,Transactional / Temporal
+nx_nbr_max_log_degree,0.05590991922233022,NetworkX Topology
+total_out_eth,0.05200444577916801,Transactional / Temporal
+max_in_eth,0.04989493593069857,Transactional / Temporal
+fan_in_out_ratio,0.04698414745229042,Transactional / Temporal
+GNN_Emb_09,0.043346397844764024,Deep GNN Embedding
+out_tx_count,0.04203752172299304,Transactional / Temporal
+max_out_eth,0.040927260317464534,Transactional / Temporal
+GNN_Emb_07,0.0407338386689888,Deep GNN Embedding
+std_in_eth,0.04003392334245789,Transactional / Temporal
+unique_in_neighbors,0.03291139520514013,Transactional / Temporal
+GNN_Emb_14,0.03208552565829695,Deep GNN Embedding
+GNN_Emb_13,0.03123544494959733,Deep GNN Embedding
+unique_out_neighbors,0.02591948270555661,Transactional / Temporal
+in_tx_count,0.019605380495602235,Transactional / Temporal

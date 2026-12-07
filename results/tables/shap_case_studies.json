@@ -1,0 +1,119 @@
+[
+  {
+    "case": "True Positive (Detected Phishing)",
+    "test_row_idx": 882,
+    "true_flag": 1,
+    "pred_prob": 1.0,
+    "base_log_odds": -5.2324,
+    "top_drivers": [
+      {
+        "feature": "Unique Received From Addresses",
+        "value": 17.0,
+        "shap": 4.2071
+      },
+      {
+        "feature": "ERC20 min val rec",
+        "value": 1.337,
+        "shap": 3.4393
+      },
+      {
+        "feature": "Time Diff between first and last (Mins)",
+        "value": 13996.57,
+        "shap": 2.1335
+      },
+      {
+        "feature": "min val sent",
+        "value": 16.516072,
+        "shap": 1.4591
+      },
+      {
+        "feature": "avg val received",
+        "value": 0.8693120000000001,
+        "shap": 1.4233
+      },
+      {
+        "feature": "Avg min between received tnx",
+        "value": 88.38,
+        "shap": 1.3307
+      }
+    ]
+  },
+  {
+    "case": "True Negative (Legitimate Account)",
+    "test_row_idx": 1514,
+    "true_flag": 0,
+    "pred_prob": 0.0,
+    "base_log_odds": -5.2324,
+    "top_drivers": [
+      {
+        "feature": "total transactions (including tnx to create contract",
+        "value": 858.0,
+        "shap": -1.8848
+      },
+      {
+        "feature": "ERC20 min val rec",
+        "value": 0.01,
+        "shap": -1.6527
+      },
+      {
+        "feature": "Received Tnx",
+        "value": 431.0,
+        "shap": -1.2868
+      },
+      {
+        "feature": "Unique Received From Addresses",
+        "value": 1.0,
+        "shap": -1.2414
+      },
+      {
+        "feature": "Sent tnx",
+        "value": 427.0,
+        "shap": -1.1595
+      },
+      {
+        "feature": "avg val received",
+        "value": 0.100194,
+        "shap": 0.7207
+      }
+    ]
+  },
+  {
+    "case": "False Negative (Missed Phishing)",
+    "test_row_idx": 779,
+    "true_flag": 1,
+    "pred_prob": 0.0005,
+    "base_log_odds": -5.2324,
+    "top_drivers": [
+      {
+        "feature": "Time Diff between first and last (Mins)",
+        "value": 628201.8,
+        "shap": -1.753
+      },
+      {
+        "feature": "Avg min between received tnx",
+        "value": 194451.33,
+        "shap": -1.2794
+      },
+      {
+        "feature": "Avg min between sent tnx",
+        "value": 7474.64,
+        "shap": 0.5685
+      },
+      {
+        "feature": "min val sent",
+        "value": 0.000703,
+        "shap": -0.4326
+      },
+      {
+        "feature": "total Ether sent",
+        "value": 5.25051676,
+        "shap": 0.3604
+      },
+      {
+        "feature": "avg val received",
+        "value": 1.750566,
+        "shap": 0.3402
+      }
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "model_kb": 58.63,
+  "round_comm_mb": 0.5725,
+  "nodes": [
+    {
+      "Node": "Node 0: Exchange-A (Early Wave)",
+      "Total_Samples": 909,
+      "Phishing_Count": 70,
+      "Normal_Count": 839,
+      "Phishing_Rate_Pct": 7.7
+    },
+    {
+      "Node": "Node 1: Exchange-B (Mid-1 Wave)",
+      "Total_Samples": 825,
+      "Phishing_Count": 126,
+      "Normal_Count": 699,
+      "Phishing_Rate_Pct": 15.27
+    },
+    {
+      "Node": "Node 2: Wallet-Guard (High Phish)",
+      "Total_Samples": 741,
+      "Phishing_Count": 252,
+      "Normal_Count": 489,
+      "Phishing_Rate_Pct": 34.01
+    },
+    {
+      "Node": "Node 3: RPC-Provider (Mid-2 Wave)",
+      "Total_Samples": 923,
+      "Phishing_Count": 84,
+      "Normal_Count": 839,
+      "Phishing_Rate_Pct": 9.1
+    },
+    {
+      "Node": "Node 4: L2-Bridge (Recent Wave)",
+      "Total_Samples": 796,
+      "Phishing_Count": 167,
+      "Normal_Count": 629,
+      "Phishing_Rate_Pct": 20.98
+    }
+  ]
+}

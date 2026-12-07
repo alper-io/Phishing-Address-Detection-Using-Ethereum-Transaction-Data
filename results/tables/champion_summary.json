@@ -1,0 +1,29 @@
+{
+  "champion_model": "LightGBM | Baseline",
+  "champion_algorithm": "LightGBM",
+  "champion_strategy": "Baseline",
+  "best_per_algorithm": {
+    "LightGBM": "LightGBM | Baseline",
+    "XGBoost": "XGBoost | scale_pos_weight",
+    "CatBoost": "CatBoost | scale_pos_weight"
+  },
+  "optimal_oof_f1_threshold": 0.415,
+  "test_metrics_at_0.50": {
+    "ROC_AUC": 0.9922321557231375,
+    "PR_AUC": 0.9796868346264718,
+    "F1": 0.9241706161137441,
+    "Precision": 0.9558823529411765,
+    "Recall": 0.8944954128440367,
+    "MCC": 0.904254548755182,
+    "Balanced_Acc": 0.9413576540659974
+  },
+  "test_metrics_at_optimal_threshold": {
+    "ROC_AUC": 0.9922321557231375,
+    "PR_AUC": 0.9796868346264718,
+    "F1": 0.9279811097992916,
+    "Precision": 0.9562043795620438,
+    "Recall": 0.9013761467889908,
+    "MCC": 0.9088477260950927,
+    "Balanced_Acc": 0.9447980210384744
+  }
+}
