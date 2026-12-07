@@ -1,0 +1,16 @@
+Target_FPR_Pct,Empirical_Step_FPR_Pct,False_Warnings_Per_1000_Legit,UI_Mode,Mean_Saved_ETH_Pct,Std_Saved_ETH_Pct,Mean_Saved_ETH
+0.5,0.55,5.5,"Soft Banner Warning (c=40%, Δ=1)",28.92,4.55,3508.6
+0.5,0.55,5.5,"Active Interstitial UI (c=70%, Δ=1)",51.91,4.81,6297.4
+0.5,0.55,5.5,"Theoretical Hard-Block (c=100%, Δ=0)",76.39,0.0,9267.0
+1.0,0.98,9.8,"Soft Banner Warning (c=40%, Δ=1)",29.82,5.67,3617.8
+1.0,0.98,9.8,"Active Interstitial UI (c=70%, Δ=1)",53.45,5.07,6484.4
+1.0,0.98,9.8,"Theoretical Hard-Block (c=100%, Δ=0)",79.27,0.0,9616.2
+2.0,1.73,17.3,"Soft Banner Warning (c=40%, Δ=1)",31.39,5.24,3807.9
+2.0,1.73,17.3,"Active Interstitial UI (c=70%, Δ=1)",54.67,5.09,6632.0
+2.0,1.73,17.3,"Theoretical Hard-Block (c=100%, Δ=0)",79.57,0.0,9652.3
+3.5,3.07,30.7,"Soft Banner Warning (c=40%, Δ=1)",30.92,5.41,3751.2
+3.5,3.07,30.7,"Active Interstitial UI (c=70%, Δ=1)",55.16,4.54,6690.9
+3.5,3.07,30.7,"Theoretical Hard-Block (c=100%, Δ=0)",79.95,0.0,9698.3
+5.0,4.26,42.6,"Soft Banner Warning (c=40%, Δ=1)",30.47,4.72,3695.8
+5.0,4.26,42.6,"Active Interstitial UI (c=70%, Δ=1)",54.38,4.67,6597.1
+5.0,4.26,42.6,"Theoretical Hard-Block (c=100%, Δ=0)",80.25,0.0,9735.0

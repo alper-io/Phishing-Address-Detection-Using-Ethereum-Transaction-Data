@@ -1,0 +1,4 @@
+Mode,Total_Wall_Sec,Final_Test_PR_AUC,Final_Test_F1,Real_TCP_Traffic_MB,Mean_Staleness_Tau,Max_Staleness_Tau
+sync_ideal,5.9,0.9537,0.8893,14.43,0.0,0
+sync_churn,9.61,0.949,0.8838,10.77,0.0,0
+async_churn,5.05,0.9546,0.879,10.6,5.0,17

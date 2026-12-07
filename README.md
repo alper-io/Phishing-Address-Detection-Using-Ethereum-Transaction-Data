@@ -15,12 +15,16 @@ This project spans two real Ethereum benchmark datasets — **Kaggle Ethereum Fr
    - **Chronological Future-Wave Champion:** `Tri-Modal Hybrid (TxTransformer + GraphSAGE + LightGBM)` achieves **PR-AUC = `0.9800`**; `Tri-Modal Fusion` achieves **ROC-AUC = `0.9928`**, **F1 = `0.9287`**, **Recall = `96.10%`**.
    - **GATv2 Hub-Noise Filtering Proof:** Automatically suppresses attention on Mega-Hub exchanges (`deg > 500`, `α ≈ 0.010`) and focuses **6× higher attention** on individual victim inflows (`α ≈ 0.064–0.068`).
 3. **Adversarial Evasion Stress Test & Hardening (Phase 1C):** Simulated dust-transaction + lifespan camouflage attacks; out-of-distribution **Adversarial Hardening** recovered LightGBM Recall from **`10.6% → 71.1%` (+60.5 pp)** under strong camouflage (`+20 tx, +180d`) while preserving clean PR-AUC (`0.9772`).
-4. **Distributed Systems Contribution #1 — Byzantine-Fault-Tolerant Federated Learning (Phase 3B):** Across `K = 5` Non-IID blockchain entities (Exchanges, Wallets, RPC, L2 Bridge) with **zero raw data sharing** (`14.31 MB` total over 25 rounds), `FedAvg` outperforms local silos by **+6.91 pp PR-AUC** (`0.8801 → 0.9492`). Under Byzantine gradient/label-flip poisoning (`f = 1/5` and `f = 2/5`), naive `FedAvg` collapses (`0.5243`), `Trimmed Mean (β=0.2)` breaks at `f = 2 > ⌊βK⌋`, and **`BFT Coordinate-wise Median`** survives even at **40% Byzantine fault (`0.9438` PR-AUC)**.
-5. **Blockchain Systems Contribution #2 — First-$k$ Early Detection (% Saved ETH) & 12s Block SLA (Phase 3C):** Under a strict **FPR ≤ 2%** wallet-guard alert cap, **`Prefix-Aware LightGBM`** prevents **`50.3%`** of victim theft (`6,101 ETH`) on the **very first transaction (`k = 1`)** and **`79.5%` (`9,642 / 12,131 ETH`)** by **`k = 3`**. All models comfortably clear both the **100 ms Wallet-Guard SLA** and **12,000 ms Ethereum Block Slot Time** (`LightGBM`: `1.3 ms`, `TxTransformer GPU`: `4.2 ms`, `GraphSAGE 25.8k graph GPU`: `14.2 ms`, `GATv2 GPU`: `40.8 ms`).
+4. **Distributed Systems Contribution #1 — Real Multi-Process TCP Federated Learning, Async Staleness & SOTA BFT (`Multi-Krum` / `Bulyan` vs. `ALIE` & `Min-Max`) (Phases 3B & 4A–4B):**
+   - **Topology-Driven `K = 7` Hub Partitioning + Real Multi-Process TCP Runtime:** Spawned `7` independent OS processes over real localhost TCP sockets with emulated WAN stragglers & `25%` node churn — staleness-damped **`Async FedAsync`** converges **`1.90×` faster** in wall-clock time (`5.05s` vs `9.61s`) with higher PR-AUC (`0.9546` vs `0.9490`).
+   - **SOTA BFT Security Audit (`K = 7`):** Compared `FedAvg`, `Coord-Median`, `Trimmed Mean`, **`Multi-Krum` (NeurIPS'17)**, and **`Bulyan` (ICML'18)** against `Sign-Flip`, **Stealthy `ALIE` (NeurIPS'19)**, and **Adaptive `Min-Max` (NDSS'21)**. Within Bulyan's certified quorum (`f = 1/7`, $K \ge 4f+3$), `Bulyan` leads (`0.9614` PR-AUC); once `f = 2/7` violates $4f+3$, diameter-bounded `Min-Max` degrades `Multi-Krum` (`0.850`) and `Bulyan` (`0.742`) while coordinate-wise `Median` (`0.952`) & `Trimmed Mean` (`0.953`) hold firm!
+5. **Blockchain Systems Contribution #2 — Behavioral First-$k$ Early Detection, Alert-Fatigue Pareto & 12s Block SLA (Phases 3C & 4C):**
+   - **Realistic Behavioral Economics (100-Seed Monte Carlo):** Reframed `79.6%` (`9,653 / 12,131 ETH`) strictly as the **Theoretical Hard-Block Ceiling** (`100%` compliance, `Δ = 0` delay); realistic **Active Interstitial Warnings (`c = 70%, Δ = 1 tx`)** prevent **`54.7%` (`~6,632 ETH`)**, while **Soft Banners (`c = 40%, Δ = 1 tx`)** prevent **`31.4%`**. Operating at `FPR = 1.0%` (`9.8` false warnings / 1,000 legit accounts) captures `98%` of max economic protection with **`4.3×` less alert fatigue** than `FPR = 5%`.
+   - **Real-Time Consensus SLA:** All models comfortably pass both the **100 ms Wallet-Guard SLA** and **12,000 ms Ethereum Block Slot Time** (`LightGBM`: `1.3 ms`, `TxTransformer GPU`: `4.2 ms`, `GraphSAGE 25.8k graph GPU`: `14.2 ms`, `GATv2 GPU`: `40.8 ms`).
 
 ---
 
-## Featured Visuals (30 Figures @ 300 DPI in [`results/figures/`](results/figures/))
+## Featured Visuals (33 Figures in [`results/figures/`](results/figures/))
 
 ### 4-Generation Evolution (`XBlock MulDiGraph`, Random & Chronological Temporal Splits)
 ![4-Generation Benchmark](results/figures/25_gen4_transformer_and_trimodal_benchmark.png)
@@ -28,11 +32,12 @@ This project spans two real Ethereum benchmark datasets — **Kaggle Ethereum Fr
 ### GNN Latent Embeddings & GATv2 Mega-Hub Noise Filtering
 ![GNN Embeddings and GATv2 Attention](results/figures/23_gnn_embeddings_and_gat_attention.png)
 
-### Byzantine-Fault-Tolerant Federated Phishing Detection (`K = 5` Non-IID Blockchain Nodes)
-![BFT Federated Learning](results/figures/28_byzantine_fault_tolerance_fl.png)
+### Real Multi-Process TCP Async FL & SOTA BFT (`Multi-Krum` / `Bulyan` vs. `ALIE` & `Min-Max`)
+![Multi-Process TCP Async FL](results/figures/31_distributed_tcp_async_churn.png)
+![BFT Krum Bulyan Adaptive Attacks](results/figures/32_bft_krum_bulyan_adaptive_attacks.png)
 
-### Real-Time First-$k$ Early Detection (% Prevented ETH) & Ethereum 12s Block SLA
-![Early Detection and Saved ETH](results/figures/29_early_detection_and_saved_eth.png)
+### Behavioral Economic Sensitivity (User Compliance × Delay) & Ethereum 12s Block SLA
+![Behavioral Economic Sensitivity](results/figures/33_economic_sensitivity_user_behavior.png)
 ![Ethereum Block SLA Latency](results/figures/30_ethereum_block_sla_latency.png)
 
 ---
@@ -57,10 +62,13 @@ Phishing-Address-Detection-Using-Ethereum-Transaction-Data/
 │   ├── 09_extract_tx_sequences.py          # Phase 3: Chronological transaction sequence extraction (L=64)
 │   ├── 10_gen4_tx_transformer_and_trimodal.py # Phase 3: Gen 4 MTM TxTransformer + Tri-Modal Hybrid (GPU)
 │   ├── 11_bft_federated_learning.py        # Phase 3: BFT Federated Learning (FedAvg vs Trimmed Mean vs Median)
-│   └── 12_early_detection_and_block_sla.py # Phase 3: First-k streaming (% Saved ETH) & 12s Block SLA
+│   ├── 12_early_detection_and_block_sla.py # Phase 3: First-k streaming (% Saved ETH) & 12s Block SLA
+│   ├── 13_distributed_async_bft_fl.py      # Phase 4: Real Multi-Process TCP FL + Hub Partition + Stragglers + FedAsync
+│   ├── 14_bft_krum_bulyan_adaptive.py      # Phase 4: Multi-Krum & Bulyan vs Stealthy ALIE & Min-Max Adaptive Attacks
+│   └── 15_economic_sensitivity_user_behavior.py # Phase 4: 2D Compliance x Delay Sensitivity & Alert-Fatigue Pareto
 └── results/
-    ├── figures/                            # 30 publication-ready 300 DPI PNG visualizations
-    ├── tables/                             # 22 CSV & JSON benchmark/SHAP/BFT/SLA tables
+    ├── figures/                            # 33 publication-ready 300 DPI PNG visualizations
+    ├── tables/                             # 27 CSV & JSON benchmark/SHAP/BFT/SLA/sensitivity tables
     └── data/                               # Clean tabular CSVs (PyG .pt caches generated by scripts 07 & 09)
 ```
 

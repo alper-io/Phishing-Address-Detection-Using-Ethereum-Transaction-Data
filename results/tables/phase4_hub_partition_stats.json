@@ -1,0 +1,51 @@
+[
+  {
+    "Node": "Hub-Exch 1",
+    "Total": 600,
+    "Phishing": 196,
+    "Normal": 404,
+    "Phish_Pct": 32.67
+  },
+  {
+    "Node": "Hub-Exch 2",
+    "Total": 599,
+    "Phishing": 103,
+    "Normal": 496,
+    "Phish_Pct": 17.2
+  },
+  {
+    "Node": "Hub-Exch 3",
+    "Total": 599,
+    "Phishing": 107,
+    "Normal": 492,
+    "Phish_Pct": 17.86
+  },
+  {
+    "Node": "Hub-Exch 4",
+    "Total": 599,
+    "Phishing": 90,
+    "Normal": 509,
+    "Phish_Pct": 15.03
+  },
+  {
+    "Node": "Hub-Exch 5",
+    "Total": 599,
+    "Phishing": 76,
+    "Normal": 523,
+    "Phish_Pct": 12.69
+  },
+  {
+    "Node": "Hub-Exch 6",
+    "Total": 599,
+    "Phishing": 96,
+    "Normal": 503,
+    "Phish_Pct": 16.03
+  },
+  {
+    "Node": "P2P-Wallets",
+    "Total": 599,
+    "Phishing": 31,
+    "Normal": 568,
+    "Phish_Pct": 5.18
+  }
+]
